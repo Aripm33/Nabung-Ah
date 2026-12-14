@@ -38,7 +38,7 @@ class GoalImage extends StatelessWidget {
         border: Border.all(color: AppColors.text, width: 2),
       ),
       child: hasPhoto
-          ? Image.file(File(path!), fit: BoxFit.cover)
+          ? Image.file(File(path), fit: BoxFit.cover)
           : Padding(
               padding: EdgeInsets.all(width.isFinite ? width * 0.1 : 16),
               child: Image.asset('assets/images/${AppIcons.goalDefault}.png', fit: BoxFit.contain),
