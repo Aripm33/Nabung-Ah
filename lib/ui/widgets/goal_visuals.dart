@@ -39,9 +39,23 @@ class GoalImage extends StatelessWidget {
       ),
       child: hasPhoto
           ? Image.file(File(path), fit: BoxFit.cover)
-          : Padding(
-              padding: EdgeInsets.all(width.isFinite ? width * 0.1 : 16),
-              child: Image.asset('assets/images/${AppIcons.goalDefault}.png', fit: BoxFit.contain),
+          : LayoutBuilder(
+              // Ilustrasi menempel ke tepi kanan supaya tangan menyentuh garis kartu.
+              builder: (context, box) => Padding(
+                padding: EdgeInsets.only(
+                  left: box.maxWidth * 0.12,
+                  top: box.maxHeight * 0.14,
+                  bottom: box.maxHeight * 0.08,
+                ),
+                child: Align(
+                  alignment: Alignment.topRight,
+                  child: Image.asset(
+                    'assets/images/${AppIcons.goalDefault}.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.topRight,
+                  ),
+                ),
+              ),
             ),
     );
   }
