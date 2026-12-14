@@ -200,6 +200,18 @@ abstract class AppLocalizations {
   /// **'Berkala'**
   String get recurringLabel;
 
+  /// No description provided for @collectedValue.
+  ///
+  /// In id, this message translates to:
+  /// **'Terkumpul: {amount}'**
+  String collectedValue(String amount);
+
+  /// No description provided for @targetValue.
+  ///
+  /// In id, this message translates to:
+  /// **'Target: {amount}'**
+  String targetValue(String amount);
+
   /// No description provided for @percentReached.
   ///
   /// In id, this message translates to:
@@ -218,6 +230,24 @@ abstract class AppLocalizations {
   /// **'Simpan'**
   String get save;
 
+  /// No description provided for @delete.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get delete;
+
+  /// No description provided for @genericError.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjadi kesalahan. Coba lagi.'**
+  String get genericError;
+
+  /// No description provided for @loadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Data gagal dimuat.'**
+  String get loadError;
+
   /// No description provided for @createGoalTitle.
   ///
   /// In id, this message translates to:
@@ -230,11 +260,239 @@ abstract class AppLocalizations {
   /// **'Edit Target'**
   String get editGoalTitle;
 
+  /// No description provided for @addPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'+Tambah Foto (opsional)'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk untuk ganti foto'**
+  String get changePhoto;
+
+  /// No description provided for @colorLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Warna latar'**
+  String get colorLabel;
+
+  /// No description provided for @titleLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Judul'**
+  String get titleLabel;
+
+  /// No description provided for @titleRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Judul wajib diisi.'**
+  String get titleRequired;
+
+  /// No description provided for @startDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal mulai (opsional)'**
+  String get startDateLabel;
+
+  /// No description provided for @targetLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Target'**
+  String get targetLabel;
+
+  /// No description provided for @amountMustBePositive.
+  ///
+  /// In id, this message translates to:
+  /// **'Nominal harus lebih dari 0.'**
+  String get amountMustBePositive;
+
+  /// No description provided for @initialSavingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tabungan Awal (opsional)'**
+  String get initialSavingLabel;
+
+  /// No description provided for @scheduleLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal'**
+  String get scheduleLabel;
+
+  /// No description provided for @freqDaily.
+  ///
+  /// In id, this message translates to:
+  /// **'Harian'**
+  String get freqDaily;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In id, this message translates to:
+  /// **'Mingguan'**
+  String get freqWeekly;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In id, this message translates to:
+  /// **'Bulanan'**
+  String get freqMonthly;
+
+  /// No description provided for @recurringAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nominal setoran berkala'**
+  String get recurringAmountLabel;
+
+  /// No description provided for @notificationLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi'**
+  String get notificationLabel;
+
+  /// No description provided for @notificationHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan notifikasi di pengaturan handphone'**
+  String get notificationHint;
+
+  /// No description provided for @reminderTimeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam pengingat'**
+  String get reminderTimeLabel;
+
+  /// No description provided for @currencyLocked.
+  ///
+  /// In id, this message translates to:
+  /// **'Mata uang tidak dapat diubah setelah target dibuat.'**
+  String get currencyLocked;
+
+  /// No description provided for @chooseCurrency.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih mata uang'**
+  String get chooseCurrency;
+
   /// No description provided for @goalDetailTitle.
   ///
   /// In id, this message translates to:
   /// **'Detail Target'**
   String get goalDetailTitle;
+
+  /// No description provided for @editTarget.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit target'**
+  String get editTarget;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In id, this message translates to:
+  /// **'Menu lainnya'**
+  String get moreActions;
+
+  /// No description provided for @archiveAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Arsipkan'**
+  String get archiveAction;
+
+  /// No description provided for @goalArchived.
+  ///
+  /// In id, this message translates to:
+  /// **'Target dipindahkan ke Arsip.'**
+  String get goalArchived;
+
+  /// No description provided for @createdLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibuat'**
+  String get createdLabel;
+
+  /// No description provided for @estimateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Estimasi'**
+  String get estimateLabel;
+
+  /// No description provided for @durationDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} hari'**
+  String durationDays(int count);
+
+  /// No description provided for @durationWeeks.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} minggu'**
+  String durationWeeks(int count);
+
+  /// No description provided for @durationMonths.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} bulan'**
+  String durationMonths(int count);
+
+  /// No description provided for @periodDay.
+  ///
+  /// In id, this message translates to:
+  /// **'hari'**
+  String get periodDay;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In id, this message translates to:
+  /// **'minggu'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In id, this message translates to:
+  /// **'bulan'**
+  String get periodMonth;
+
+  /// No description provided for @estimateLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'{duration} lagi sampai tercapai'**
+  String estimateLeft(String duration);
+
+  /// No description provided for @recurringInfo.
+  ///
+  /// In id, this message translates to:
+  /// **'Jika menabung {amount} per {period}, target tercapai {duration}'**
+  String recurringInfo(String amount, String period, String duration);
+
+  /// No description provided for @congratulations.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat target nabungmu sudah tercapai!'**
+  String get congratulations;
+
+  /// No description provided for @achievedIn.
+  ///
+  /// In id, this message translates to:
+  /// **'Tercapai {duration}'**
+  String achievedIn(String duration);
+
+  /// No description provided for @collectedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Terkumpul'**
+  String get collectedLabel;
+
+  /// No description provided for @remainingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kurang'**
+  String get remainingLabel;
+
+  /// No description provided for @addSavingButton.
+  ///
+  /// In id, this message translates to:
+  /// **'+ Tambah Tabungan'**
+  String get addSavingButton;
 
   /// No description provided for @historyTitle.
   ///
@@ -242,23 +500,65 @@ abstract class AppLocalizations {
   /// **'Riwayat'**
   String get historyTitle;
 
-  /// No description provided for @settingsTitle.
+  /// No description provided for @seeAll.
   ///
   /// In id, this message translates to:
-  /// **'Pengaturan'**
-  String get settingsTitle;
+  /// **'Lihat semua'**
+  String get seeAll;
 
-  /// No description provided for @archiveTitle.
+  /// No description provided for @noTransactions.
   ///
   /// In id, this message translates to:
-  /// **'Arsip'**
-  String get archiveTitle;
+  /// **'Belum ada transaksi.'**
+  String get noTransactions;
 
-  /// No description provided for @viewArchive.
+  /// No description provided for @editTransactionTooltip.
   ///
   /// In id, this message translates to:
-  /// **'Lihat arsip catatan nabungmu'**
-  String get viewArchive;
+  /// **'Edit transaksi'**
+  String get editTransactionTooltip;
+
+  /// No description provided for @addSavingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah Tabungan'**
+  String get addSavingTitle;
+
+  /// No description provided for @deposit.
+  ///
+  /// In id, this message translates to:
+  /// **'Setor'**
+  String get deposit;
+
+  /// No description provided for @withdraw.
+  ///
+  /// In id, this message translates to:
+  /// **'Tarik'**
+  String get withdraw;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nominal'**
+  String get amountLabel;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal'**
+  String get dateLabel;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan (opsional)'**
+  String get noteLabel;
+
+  /// No description provided for @depositDisabled.
+  ///
+  /// In id, this message translates to:
+  /// **'Target sudah tercapai. Kamu hanya bisa menarik tabungan.'**
+  String get depositDisabled;
 
   /// No description provided for @insufficientBalance.
   ///
@@ -266,17 +566,143 @@ abstract class AppLocalizations {
   /// **'Saldo tidak mencukupi untuk melakukan penarikan.'**
   String get insufficientBalance;
 
-  /// No description provided for @loadError.
+  /// No description provided for @editTransactionTitle.
   ///
   /// In id, this message translates to:
-  /// **'Data gagal dimuat.'**
-  String get loadError;
+  /// **'Edit Transaksi'**
+  String get editTransactionTitle;
 
-  /// No description provided for @underConstruction.
+  /// No description provided for @deleteTransactionTitle.
   ///
   /// In id, this message translates to:
-  /// **'Layar ini sedang dikerjakan.'**
-  String get underConstruction;
+  /// **'Hapus transaksi?'**
+  String get deleteTransactionTitle;
+
+  /// No description provided for @deleteTransactionMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Transaksi ini akan dihapus dan saldo dihitung ulang.'**
+  String get deleteTransactionMessage;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaturan'**
+  String get settingsTitle;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Negara'**
+  String get countryLabel;
+
+  /// No description provided for @countryHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Negara yang kamu pilih menentukan bahasa dan mata uang default aplikasi.'**
+  String get countryHelp;
+
+  /// No description provided for @currencyLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Mata Uang'**
+  String get currencyLabel;
+
+  /// No description provided for @currencyHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Saat negara diubah, mata uang default ikut berubah. Kamu tetap bisa menyesuaikannya di sini. Target yang sudah dibuat tidak berubah.'**
+  String get currencyHelp;
+
+  /// No description provided for @viewArchive.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat arsip catatan nabungmu'**
+  String get viewArchive;
+
+  /// No description provided for @archiveTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Arsip'**
+  String get archiveTitle;
+
+  /// No description provided for @archiveEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada target di arsip.'**
+  String get archiveEmpty;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembalikan target ke daftar aktif?'**
+  String get restoreTitle;
+
+  /// No description provided for @restore.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan'**
+  String get restore;
+
+  /// No description provided for @goalRestored.
+  ///
+  /// In id, this message translates to:
+  /// **'Target dikembalikan.'**
+  String get goalRestored;
+
+  /// No description provided for @deletePermanentTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus permanen'**
+  String get deletePermanentTooltip;
+
+  /// No description provided for @deletePermanentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus permanen?'**
+  String get deletePermanentTitle;
+
+  /// No description provided for @deletePermanentMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'\"{name}\" dan seluruh riwayatnya akan dihapus dan tidak bisa dikembalikan.'**
+  String deletePermanentMessage(String name);
+
+  /// No description provided for @goalDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Target dihapus permanen.'**
+  String get goalDeleted;
+
+  /// No description provided for @achievedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tercapai'**
+  String get achievedLabel;
+
+  /// No description provided for @goalMenuTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tindakan'**
+  String get goalMenuTitle;
+
+  /// No description provided for @archiveOptionDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindahkan target ke daftar arsip'**
+  String get archiveOptionDesc;
+
+  /// No description provided for @deleteOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get deleteOption;
+
+  /// No description provided for @deleteOptionDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus pencapaian beserta semua transaksi'**
+  String get deleteOptionDesc;
 }
 
 class _AppLocalizationsDelegate

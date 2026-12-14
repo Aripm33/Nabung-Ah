@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/routes/app_routes.dart';
-import '../../../data/models/goal.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../logic/goal_summary.dart';
 import '../../../providers/goal_provider.dart';
 import '../../dialogs/choose_goal_type_dialog.dart';
+import '../../widgets/app_icon.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/goal_card.dart';
 import '../goal_form/goal_form_screen.dart';
 
-/// 01 Beranda: Berjalan dan 02 Beranda: Selesai. Pemilik: Anggota 2.
+/// 01 Beranda: Berjalan dan 02 Beranda: Selesai.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -32,42 +34,52 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.menu),
+          icon: const AppIcon(AppIcons.menu, size: 28),
           tooltip: l10n.openSettings,
           onPressed: () => Navigator.pushNamed(context, AppRoutes.settings),
         ),
-        title: Text(l10n.appTitle),
+        title: Text(
+          l10n.appTitle,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+        ),
+        bottom: goals.isEmpty
+            ? null
+            : PreferredSize(
+                preferredSize: const Size.fromHeight(32),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: _CountChip(
+                    text: _isOngoingTab
+                        ? l10n.ongoingCount(goals.length)
+                        : l10n.completedCount(goals.length),
+                    color: _isOngoingTab ? AppColors.blue : AppColors.progress,
+                  ),
+                ),
+              ),
       ),
-      body: _buildBody(context, l10n, provider, goals),
+      body: _buildBody(l10n, provider, goals),
       floatingActionButton: _isOngoingTab
-          ? FloatingActionButton(
+          ? CircleAssetButton(
+              icon: AppIcons.add,
               tooltip: l10n.addGoal,
+              diameter: 48,
+              iconSize: 22,
               onPressed: _onAddGoal,
-              child: const Icon(Icons.add),
             )
           : null,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tabIndex,
-        onDestinationSelected: (index) => setState(() => _tabIndex = index),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.savings_outlined),
-            label: l10n.tabOngoing,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.check_circle_outline),
-            label: l10n.tabCompleted,
-          ),
-        ],
+      bottomNavigationBar: _BottomNav(
+        index: _tabIndex,
+        ongoingLabel: l10n.tabOngoing,
+        completedLabel: l10n.tabCompleted,
+        onChanged: (index) => setState(() => _tabIndex = index),
       ),
     );
   }
 
   Widget _buildBody(
-    BuildContext context,
     AppLocalizations l10n,
     GoalProvider provider,
-    List<Goal> goals,
+    List<GoalSummary> goals,
   ) {
     if (provider.isLoading) {
       return const Center(child: CircularProgressIndicator());
@@ -77,31 +89,28 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     if (goals.isEmpty) {
       return EmptyState(
+        art: _isOngoingTab ? EmptyArt.ongoing : EmptyArt.completed,
         title: _isOngoingTab ? l10n.emptyOngoingTitle : l10n.emptyCompletedTitle,
         subtitle:
             _isOngoingTab ? l10n.emptyOngoingSubtitle : l10n.emptyCompletedSubtitle,
       );
     }
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Chip(
-            label: Text(
-              _isOngoingTab
-                  ? l10n.ongoingCount(goals.length)
-                  : l10n.completedCount(goals.length),
-            ),
+    return ListView.separated(
+      padding: const EdgeInsets.only(top: 4, bottom: 96),
+      itemCount: goals.length,
+      separatorBuilder: (context, index) =>
+          const Divider(height: 1, thickness: 1.5, color: AppColors.track),
+      itemBuilder: (context, index) {
+        final summary = goals[index];
+        return GoalCard(
+          summary: summary,
+          onTap: () => Navigator.pushNamed(
+            context,
+            AppRoutes.goalDetail,
+            arguments: summary.goal.id,
           ),
-        ),
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
-            itemCount: goals.length,
-            itemBuilder: (context, index) => GoalCard(goal: goals[index]),
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -113,7 +122,88 @@ class _HomeScreenState extends State<HomeScreen> {
       AppRoutes.goalForm,
       arguments: GoalFormArgs(type: type),
     );
-    if (!mounted) return;
-    await context.read<GoalProvider>().loadGoals();
+  }
+}
+
+class _CountChip extends StatelessWidget {
+  const _CountChip({required this.text, required this.color});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color, width: 1.5),
+      ),
+      child: Text(
+        text,
+        style: Theme.of(context)
+            .textTheme
+            .labelMedium
+            ?.copyWith(fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+
+/// Navigasi bawah dua tab seperti wireframe.
+class _BottomNav extends StatelessWidget {
+  const _BottomNav({
+    required this.index,
+    required this.ongoingLabel,
+    required this.completedLabel,
+    required this.onChanged,
+  });
+
+  final int index;
+  final String ongoingLabel;
+  final String completedLabel;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget item(int i, String label, String activeIcon, String inactiveIcon) {
+      final selected = index == i;
+      return Expanded(
+        child: InkWell(
+          onTap: () => onChanged(i),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppIcon(selected ? activeIcon : inactiveIcon, size: 24),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.background,
+        border: Border(top: BorderSide(color: AppColors.text, width: 1.5)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            item(0, ongoingLabel, AppIcons.navOngoing, AppIcons.navInactiveOngoing),
+            item(1, completedLabel, AppIcons.navCompleted, AppIcons.navInactiveCompleted),
+          ],
+        ),
+      ),
+    );
   }
 }

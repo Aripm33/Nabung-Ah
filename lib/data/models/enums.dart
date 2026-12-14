@@ -1,6 +1,6 @@
-/// Nilai enum disimpan ke SQLite memakai `.name` dan dibaca lagi dengan
-/// `Enum.values.byName(...)`. Nama-nama ini mengikuti PRD bagian 8,
-/// jadi jangan diganti tanpa migrasi database.
+// Nilai enum disimpan ke SQLite memakai `.name` dan dibaca lagi dengan
+// `Enum.values.byName(...)`. Nama-nama ini mengikuti PRD bagian 8,
+// jadi jangan diganti tanpa migrasi database.
 
 /// Jenis target: Nabung Biasa atau Nabung Berkala. Terkunci setelah dibuat.
 enum GoalType { ordinary, recurring }
