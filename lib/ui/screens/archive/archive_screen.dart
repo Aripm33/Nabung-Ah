@@ -86,7 +86,8 @@ class ArchiveScreen extends StatelessWidget {
                     Expanded(
                       child: SmallBoxButton(
                         label: l10n.restore,
-                        color: AppColors.progress.withValues(alpha: 0.35),
+                        color: AppColors.progress,
+                        textColor: AppColors.background,
                         onPressed: () => Navigator.pop(ctx, true),
                       ),
                     ),

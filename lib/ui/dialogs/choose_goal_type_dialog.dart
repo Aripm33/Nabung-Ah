@@ -88,7 +88,11 @@ class _TypeOption extends StatelessWidget {
                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 3),
                 Text(description,
-                    style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.muted,
+                    )),
               ],
             ),
           ),
