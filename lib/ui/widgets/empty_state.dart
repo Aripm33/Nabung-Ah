@@ -1,36 +1,60 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
+import 'app_icon.dart';
 
-/// Tampilan kosong Beranda (FR-01). Ilustrasi toples dari wireframe bisa
-/// menggantikan ikon ini setelah aset ditambahkan ke assets/images.
+/// Ilustrasi tampilan kosong (dari wireframe).
+enum EmptyArt { ongoing, completed, none }
+
+/// Tampilan kosong Beranda dan Arsip (FR-01).
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.title, required this.subtitle});
+  const EmptyState({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.art = EmptyArt.ongoing,
+  });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
+  final EmptyArt art;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.savings, size: 120, color: AppColors.yellow),
-            const SizedBox(height: 24),
+            _art(),
+            const SizedBox(height: 32),
             Text(
               title,
-              style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
-            Text(subtitle, style: textTheme.bodyMedium, textAlign: TextAlign.center),
+            if (subtitle != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                subtitle!,
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                textAlign: TextAlign.center,
+              ),
+            ],
           ],
         ),
       ),
     );
+  }
+
+  Widget _art() {
+    switch (art) {
+      case EmptyArt.ongoing:
+        return Image.asset('assets/images/empty_ongoing.png', width: 230);
+      case EmptyArt.completed:
+        return Image.asset('assets/images/empty_completed.png', width: 230);
+      case EmptyArt.none:
+        return const AppIcon(AppIcons.archive, size: 96);
+    }
   }
 }

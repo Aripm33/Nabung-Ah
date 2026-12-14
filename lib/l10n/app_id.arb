@@ -1,47 +1,197 @@
 {
   "@@locale": "id",
-
   "appTitle": "Nabung AH",
-  "@appTitle": { "description": "Nama aplikasi di judul Beranda" },
-
+  "@appTitle": {
+    "description": "Nama aplikasi di judul Beranda"
+  },
   "tabOngoing": "Berjalan",
   "tabCompleted": "Selesai",
-
   "ongoingCount": "{count} Target sedang berjalan",
-  "@ongoingCount": { "placeholders": { "count": { "type": "int" } } },
+  "@ongoingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "completedCount": "{count} Target sudah tercapai",
-  "@completedCount": { "placeholders": { "count": { "type": "int" } } },
-
+  "@completedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "emptyOngoingTitle": "Belum ada target aktif",
   "emptyOngoingSubtitle": "Ayo buat target untuk mulai menabung.",
   "emptyCompletedTitle": "Belum ada target tercapai",
   "emptyCompletedSubtitle": "Target yang sudah tercapai akan muncul di sini.",
-
   "openSettings": "Buka pengaturan",
   "addGoal": "Tambah target",
-
   "chooseGoalType": "Pilih tipe nabung:",
   "goalTypeOrdinary": "Nabung Biasa",
   "goalTypeOrdinaryDesc": "Buat target dan catat setoran kapan saja.",
   "goalTypeRecurring": "Nabung Berkala",
   "goalTypeRecurringDesc": "Atur jadwal menabung sesuai keinginanmu.",
   "recurringLabel": "Berkala",
-
+  "collectedValue": "Terkumpul: {amount}",
+  "@collectedValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "targetValue": "Target: {amount}",
+  "@targetValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "percentReached": "{percent}% tercapai",
-  "@percentReached": { "placeholders": { "percent": { "type": "int" } } },
-
+  "@percentReached": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "cancel": "Batal",
   "save": "Simpan",
-
+  "delete": "Hapus",
+  "genericError": "Terjadi kesalahan. Coba lagi.",
+  "loadError": "Data gagal dimuat.",
   "createGoalTitle": "Buat Nabung",
   "editGoalTitle": "Edit Target",
+  "addPhoto": "+Tambah Foto (opsional)",
+  "changePhoto": "Ketuk untuk ganti foto",
+  "colorLabel": "Warna latar",
+  "titleLabel": "Judul",
+  "titleRequired": "Judul wajib diisi.",
+  "startDateLabel": "Tanggal mulai (opsional)",
+  "targetLabel": "Target",
+  "amountMustBePositive": "Nominal harus lebih dari 0.",
+  "initialSavingLabel": "Tabungan Awal (opsional)",
+  "scheduleLabel": "Jadwal",
+  "freqDaily": "Harian",
+  "freqWeekly": "Mingguan",
+  "freqMonthly": "Bulanan",
+  "recurringAmountLabel": "Nominal setoran berkala",
+  "notificationLabel": "Notifikasi",
+  "notificationHint": "Aktifkan notifikasi di pengaturan handphone",
+  "reminderTimeLabel": "Jam pengingat",
+  "currencyLocked": "Mata uang tidak dapat diubah setelah target dibuat.",
+  "chooseCurrency": "Pilih mata uang",
   "goalDetailTitle": "Detail Target",
+  "editTarget": "Edit target",
+  "moreActions": "Menu lainnya",
+  "archiveAction": "Arsipkan",
+  "goalArchived": "Target dipindahkan ke Arsip.",
+  "createdLabel": "Dibuat",
+  "estimateLabel": "Estimasi",
+  "durationDays": "{count} hari",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationWeeks": "{count} minggu",
+  "@durationWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMonths": "{count} bulan",
+  "@durationMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodDay": "hari",
+  "periodWeek": "minggu",
+  "periodMonth": "bulan",
+  "estimateLeft": "{duration} lagi sampai tercapai",
+  "@estimateLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringInfo": "Jika menabung {amount} per {period}, target tercapai {duration}",
+  "@recurringInfo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "congratulations": "Selamat target nabungmu sudah tercapai!",
+  "achievedIn": "Tercapai {duration}",
+  "@achievedIn": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "collectedLabel": "Terkumpul",
+  "remainingLabel": "Kurang",
+  "addSavingButton": "+ Tambah Tabungan",
   "historyTitle": "Riwayat",
-  "settingsTitle": "Pengaturan",
-  "archiveTitle": "Arsip",
-  "viewArchive": "Lihat arsip catatan nabungmu",
-
+  "seeAll": "Lihat semua",
+  "noTransactions": "Belum ada transaksi.",
+  "editTransactionTooltip": "Edit transaksi",
+  "addSavingTitle": "Tambah Tabungan",
+  "deposit": "Setor",
+  "withdraw": "Tarik",
+  "amountLabel": "Nominal",
+  "dateLabel": "Tanggal",
+  "noteLabel": "Catatan (opsional)",
+  "depositDisabled": "Target sudah tercapai. Kamu hanya bisa menarik tabungan.",
   "insufficientBalance": "Saldo tidak mencukupi untuk melakukan penarikan.",
-  "loadError": "Data gagal dimuat.",
-  "underConstruction": "Layar ini sedang dikerjakan."
+  "editTransactionTitle": "Edit Transaksi",
+  "deleteTransactionTitle": "Hapus transaksi?",
+  "deleteTransactionMessage": "Transaksi ini akan dihapus dan saldo dihitung ulang.",
+  "settingsTitle": "Pengaturan",
+  "countryLabel": "Negara",
+  "countryHelp": "Negara yang kamu pilih menentukan bahasa dan mata uang default aplikasi.",
+  "currencyLabel": "Mata Uang",
+  "currencyHelp": "Saat negara diubah, mata uang default ikut berubah. Kamu tetap bisa menyesuaikannya di sini. Target yang sudah dibuat tidak berubah.",
+  "viewArchive": "Lihat arsip catatan nabungmu",
+  "archiveTitle": "Arsip",
+  "archiveEmpty": "Belum ada target di arsip.",
+  "restoreTitle": "Kembalikan target ke daftar aktif?",
+  "restore": "Aktifkan",
+  "goalRestored": "Target dikembalikan.",
+  "deletePermanentTooltip": "Hapus permanen",
+  "deletePermanentTitle": "Hapus permanen?",
+  "deletePermanentMessage": "\"{name}\" dan seluruh riwayatnya akan dihapus dan tidak bisa dikembalikan.",
+  "@deletePermanentMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDeleted": "Target dihapus permanen.",
+  "achievedLabel": "Tercapai",
+  "goalMenuTitle": "Pilih tindakan",
+  "archiveOptionDesc": "Pindahkan target ke daftar arsip",
+  "deleteOption": "Hapus",
+  "deleteOptionDesc": "Hapus pencapaian beserta semua transaksi"
 }
