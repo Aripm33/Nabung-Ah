@@ -1,0 +1,25 @@
+name: nabung
+description: "Nabung AH - Savings Goal Tracker (Pengembangan Aplikasi Mobile)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+# Dependensi pihak ketiga ditambahkan oleh tool/setup.sh (flutter pub add)
+# supaya versinya cocok dengan Flutter yang terpasang. Setelah setup,
+# daftar di bawah akan terisi otomatis. Jangan tambah paket tanpa
+# kesepakatan berdua.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  generate: true

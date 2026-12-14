@@ -1,0 +1,43 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Nabung AH",
+
+  "tabOngoing": "Ongoing",
+  "tabCompleted": "Completed",
+
+  "ongoingCount": "{count} goals in progress",
+  "completedCount": "{count} goals reached",
+
+  "emptyOngoingTitle": "No active goals yet",
+  "emptyOngoingSubtitle": "Create a goal to start saving.",
+  "emptyCompletedTitle": "No goals reached yet",
+  "emptyCompletedSubtitle": "Goals you have reached will appear here.",
+
+  "openSettings": "Open settings",
+  "addGoal": "Add goal",
+
+  "chooseGoalType": "Choose a savings type:",
+  "goalTypeOrdinary": "Regular Saving",
+  "goalTypeOrdinaryDesc": "Set a goal and record deposits any time.",
+  "goalTypeRecurring": "Scheduled Saving",
+  "goalTypeRecurringDesc": "Set a saving schedule that suits you.",
+  "recurringLabel": "Scheduled",
+
+  "percentReached": "{percent}% reached",
+
+  "cancel": "Cancel",
+  "save": "Save",
+
+  "createGoalTitle": "New Goal",
+  "editGoalTitle": "Edit Goal",
+  "goalDetailTitle": "Goal Details",
+  "historyTitle": "History",
+  "settingsTitle": "Settings",
+  "archiveTitle": "Archive",
+  "viewArchive": "View your archived goals",
+
+  "insufficientBalance": "Insufficient balance for this withdrawal.",
+  "loadError": "Failed to load data.",
+  "underConstruction": "This screen is under construction."
+}

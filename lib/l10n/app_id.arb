@@ -1,0 +1,47 @@
+{
+  "@@locale": "id",
+
+  "appTitle": "Nabung AH",
+  "@appTitle": { "description": "Nama aplikasi di judul Beranda" },
+
+  "tabOngoing": "Berjalan",
+  "tabCompleted": "Selesai",
+
+  "ongoingCount": "{count} Target sedang berjalan",
+  "@ongoingCount": { "placeholders": { "count": { "type": "int" } } },
+  "completedCount": "{count} Target sudah tercapai",
+  "@completedCount": { "placeholders": { "count": { "type": "int" } } },
+
+  "emptyOngoingTitle": "Belum ada target aktif",
+  "emptyOngoingSubtitle": "Ayo buat target untuk mulai menabung.",
+  "emptyCompletedTitle": "Belum ada target tercapai",
+  "emptyCompletedSubtitle": "Target yang sudah tercapai akan muncul di sini.",
+
+  "openSettings": "Buka pengaturan",
+  "addGoal": "Tambah target",
+
+  "chooseGoalType": "Pilih tipe nabung:",
+  "goalTypeOrdinary": "Nabung Biasa",
+  "goalTypeOrdinaryDesc": "Buat target dan catat setoran kapan saja.",
+  "goalTypeRecurring": "Nabung Berkala",
+  "goalTypeRecurringDesc": "Atur jadwal menabung sesuai keinginanmu.",
+  "recurringLabel": "Berkala",
+
+  "percentReached": "{percent}% tercapai",
+  "@percentReached": { "placeholders": { "percent": { "type": "int" } } },
+
+  "cancel": "Batal",
+  "save": "Simpan",
+
+  "createGoalTitle": "Buat Nabung",
+  "editGoalTitle": "Edit Target",
+  "goalDetailTitle": "Detail Target",
+  "historyTitle": "Riwayat",
+  "settingsTitle": "Pengaturan",
+  "archiveTitle": "Arsip",
+  "viewArchive": "Lihat arsip catatan nabungmu",
+
+  "insufficientBalance": "Saldo tidak mencukupi untuk melakukan penarikan.",
+  "loadError": "Data gagal dimuat.",
+  "underConstruction": "Layar ini sedang dikerjakan."
+}
