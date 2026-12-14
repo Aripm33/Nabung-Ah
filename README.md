@@ -16,6 +16,10 @@ Tugas kelompok mata kuliah Pengembangan Aplikasi Mobile. Acuan lengkap ada di fo
 - Flutter stable 3.35 atau lebih baru (Dart 3.9+)
 - Android Studio / Android SDK
 - HP atau emulator Android 7.0 (API 24) ke atas. Disarankan Android 13+ untuk menguji izin notifikasi.
+- Android NDK 28.2.13676358: Android Studio → Settings → Android SDK → SDK Tools →
+  centang "Show package details" → NDK (Side by side) → 28.2.13676358 → Apply
+- Emulator LDPlayer: aktifkan Settings → Other settings → ADB debugging → Open local connection, lalu
+  `adb connect 127.0.0.1:5555` (adb ada di `%LOCALAPPDATA%\Android\Sdk\platform-tools`)
 
 ## Setup pertama (sekali saja, oleh Anggota 1)
 
