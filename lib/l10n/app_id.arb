@@ -193,5 +193,17 @@
   "goalMenuTitle": "Pilih tindakan",
   "archiveOptionDesc": "Pindahkan target ke daftar arsip",
   "deleteOption": "Hapus",
-  "deleteOptionDesc": "Hapus pencapaian beserta semua transaksi"
+  "deleteOptionDesc": "Hapus pencapaian beserta semua transaksi",
+  "reminderTitle": "Waktunya menabung!",
+  "reminderBody": "Sisihkan {amount} untuk {name} hari ini.",
+  "@reminderBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }
