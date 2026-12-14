@@ -100,5 +100,7 @@
   "goalMenuTitle": "Choose an action",
   "archiveOptionDesc": "Move this goal to the archive",
   "deleteOption": "Delete",
-  "deleteOptionDesc": "Delete this goal and all its transactions"
+  "deleteOptionDesc": "Delete this goal and all its transactions",
+  "reminderTitle": "Time to save!",
+  "reminderBody": "Put aside {amount} for {name} today."
 }

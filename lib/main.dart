@@ -16,6 +16,7 @@ import 'data/repositories/transaction_repository.dart';
 import 'logic/goal_calculator.dart';
 import 'providers/goal_provider.dart';
 import 'providers/settings_provider.dart';
+import 'services/reminder_service.dart';
 
 /// Tahap UI: true = data contoh di memori (Nikah, Laptop, Sepatu).
 /// Setelah modul SQLite (Anggota 1) selesai, ubah menjadi false.
@@ -39,17 +40,27 @@ Future<void> main() async {
     transactionRepository = SqliteTransactionRepository(database);
   }
 
+  final settingsProvider = SettingsProvider(SettingsRepository(prefs));
+  final reminders = ReminderService(
+    languageCode: () => settingsProvider.settings.uiLanguageCode,
+  );
+  try {
+    await reminders.init();
+  } catch (e) {
+    debugPrint('[Reminder] init gagal: $e');
+  }
+
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => SettingsProvider(SettingsRepository(prefs)),
-        ),
+        ChangeNotifierProvider.value(value: settingsProvider),
+        Provider<ReminderService>.value(value: reminders),
         ChangeNotifierProvider(
           create: (_) => GoalProvider(
             goalRepository: goalRepository,
             transactionRepository: transactionRepository,
             calculator: calculator,
+            reminders: reminders,
           )..loadGoals(),
         ),
       ],

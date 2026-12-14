@@ -7,6 +7,7 @@ import '../data/repositories/goal_repository.dart';
 import '../data/repositories/transaction_repository.dart';
 import '../logic/goal_calculator.dart';
 import '../logic/goal_summary.dart';
+import '../services/reminder_service.dart';
 
 /// State target dan transaksi untuk semua layar.
 /// Provider hanya memanggil repository dan GoalCalculator; aturan bisnis tetap
@@ -17,13 +18,16 @@ class GoalProvider extends ChangeNotifier {
     required GoalRepository goalRepository,
     required TransactionRepository transactionRepository,
     required GoalCalculator calculator,
+    ReminderService? reminders,
   })  : _goals = goalRepository,
         _transactions = transactionRepository,
-        _calculator = calculator;
+        _calculator = calculator,
+        _reminders = reminders;
 
   final GoalRepository _goals;
   final TransactionRepository _transactions;
   final GoalCalculator _calculator;
+  final ReminderService? _reminders;
 
   List<GoalSummary> _active = const [];
   List<GoalSummary> _completed = const [];
@@ -52,12 +56,24 @@ class GoalProvider extends ChangeNotifier {
       _completed = await _load(GoalStatus.completed);
       _archived = await _load(GoalStatus.archived);
       _error = null;
+      _syncReminders();
     } catch (e) {
       _error = e;
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  /// Jadwal pengingat mengikuti data terbaru. Gagal menjadwalkan tidak
+  /// boleh mengganggu tampilan, jadi error hanya dicatat di log.
+  void _syncReminders() {
+    final reminders = _reminders;
+    if (reminders == null) return;
+    final goals = [..._active, ..._completed, ..._archived].map((s) => s.goal).toList();
+    reminders.syncAll(goals).catchError((Object e) {
+      debugPrint('[Reminder] sync gagal: $e');
+    });
   }
 
   Future<List<GoalSummary>> _load(GoalStatus status) async {
