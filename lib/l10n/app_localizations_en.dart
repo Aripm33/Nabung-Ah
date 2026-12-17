@@ -370,4 +370,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteOptionDesc => 'Delete this goal and all its transactions';
+
+  @override
+  String get reminderTitle => 'Time to save!';
+
+  @override
+  String reminderBody(String name, String amount) {
+    return 'Put aside $amount for $name today.';
+  }
 }
