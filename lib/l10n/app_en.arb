@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Nabung AH",
+  "appTitle": "Nabung Ah",
   "tabOngoing": "Ongoing",
   "tabCompleted": "Completed",
   "ongoingCount": "{count, plural, =1{1 goal in progress} other{{count} goals in progress}}",

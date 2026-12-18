@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'app_icon.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Ilustrasi tampilan kosong (dari wireframe).
 enum EmptyArt { ongoing, completed, none }
@@ -54,7 +54,8 @@ class EmptyState extends StatelessWidget {
       case EmptyArt.completed:
         return Image.asset('assets/images/empty_completed.png', width: 230);
       case EmptyArt.none:
-        return const AppIcon(AppIcons.archive, size: 96);
+        // Ikon vektor supaya tetap tajam di ukuran besar.
+        return const Icon(Icons.archive_outlined, size: 110, color: AppColors.text);
     }
   }
 }

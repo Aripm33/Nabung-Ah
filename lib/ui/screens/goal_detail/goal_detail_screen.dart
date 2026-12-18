@@ -203,6 +203,7 @@ class _DetailBody extends StatelessWidget {
                   height: double.infinity,
                   iconSize: 72,
                   radius: 14,
+                  centerArt: true,
                 ),
               ),
               const SizedBox(height: 10),
