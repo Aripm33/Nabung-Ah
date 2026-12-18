@@ -343,4 +343,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteOptionDesc => 'Hapus pencapaian beserta semua transaksi';
+
+  @override
+  String get reminderTitle => 'Waktunya menabung!';
+
+  @override
+  String reminderBody(String name, String amount) {
+    return 'Sisihkan $amount untuk $name hari ini.';
+  }
 }

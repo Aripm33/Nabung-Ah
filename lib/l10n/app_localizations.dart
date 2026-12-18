@@ -703,6 +703,18 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Hapus pencapaian beserta semua transaksi'**
   String get deleteOptionDesc;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Waktunya menabung!'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisihkan {amount} untuk {name} hari ini.'**
+  String reminderBody(String name, String amount);
 }
 
 class _AppLocalizationsDelegate
