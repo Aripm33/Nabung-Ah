@@ -102,5 +102,7 @@
   "deleteOption": "Delete",
   "deleteOptionDesc": "Delete this goal and all its transactions",
   "reminderTitle": "Time to save!",
-  "reminderBody": "Put aside {amount} for {name} today."
+  "reminderBody": "Put aside {amount} for {name} today.",
+  "editMakesBalanceNegative": "This change would make the balance negative on some date. Check the amount or date."
 }
+

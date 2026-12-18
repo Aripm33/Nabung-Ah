@@ -715,6 +715,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Sisihkan {amount} untuk {name} hari ini.'**
   String reminderBody(String name, String amount);
+
+  /// No description provided for @editMakesBalanceNegative.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan ini membuat saldo minus pada salah satu tanggal. Periksa nominal atau tanggalnya.'**
+  String get editMakesBalanceNegative;
 }
 
 class _AppLocalizationsDelegate

@@ -151,8 +151,11 @@ class _EditTransactionDialogState extends State<_EditTransactionDialog> {
       await action();
       navigator.pop();
     } on InsufficientBalanceException {
-      _fail(l10n.insufficientBalance);
-    } catch (_) {
+      _fail(l10n.editMakesBalanceNegative);
+    } on DepositNotAllowedException {
+      _fail(l10n.depositDisabled);
+    } catch (e, st) {
+      debugPrint('[EditTransaction] gagal: $e\n$st');
       _fail(l10n.genericError);
     }
   }
