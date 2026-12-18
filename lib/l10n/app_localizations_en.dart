@@ -378,4 +378,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String reminderBody(String name, String amount) {
     return 'Put aside $amount for $name today.';
   }
+
+  @override
+  String get editMakesBalanceNegative =>
+      'This change would make the balance negative on some date. Check the amount or date.';
 }

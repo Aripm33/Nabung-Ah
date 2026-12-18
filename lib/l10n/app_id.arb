@@ -205,5 +205,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "editMakesBalanceNegative": "Perubahan ini membuat saldo minus pada salah satu tanggal. Periksa nominal atau tanggalnya."
 }

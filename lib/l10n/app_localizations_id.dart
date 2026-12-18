@@ -351,4 +351,8 @@ class AppLocalizationsId extends AppLocalizations {
   String reminderBody(String name, String amount) {
     return 'Sisihkan $amount untuk $name hari ini.';
   }
+
+  @override
+  String get editMakesBalanceNegative =>
+      'Perubahan ini membuat saldo minus pada salah satu tanggal. Periksa nominal atau tanggalnya.';
 }

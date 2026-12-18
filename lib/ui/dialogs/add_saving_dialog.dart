@@ -183,7 +183,8 @@ class _AddSavingDialogState extends State<_AddSavingDialog> {
       _fail(l10n.insufficientBalance);
     } on DepositNotAllowedException {
       _fail(l10n.depositDisabled);
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('[AddSaving] gagal: $e\n$st');
       _fail(l10n.genericError);
     }
   }
