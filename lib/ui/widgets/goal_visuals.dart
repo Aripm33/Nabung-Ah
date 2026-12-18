@@ -16,6 +16,7 @@ class GoalImage extends StatelessWidget {
     this.height = 88,
     this.iconSize = 32,
     this.radius = 12,
+    this.centerArt = false,
   });
 
   final Goal goal;
@@ -23,6 +24,9 @@ class GoalImage extends StatelessWidget {
   final double height;
   final double iconSize;
   final double radius;
+
+  /// Ilustrasi di tengah (Detail Target). Default menempel kanan (kartu).
+  final bool centerArt;
 
   @override
   Widget build(BuildContext context) {
@@ -39,24 +43,34 @@ class GoalImage extends StatelessWidget {
       ),
       child: hasPhoto
           ? Image.file(File(path), fit: BoxFit.cover)
-          : LayoutBuilder(
-              // Ilustrasi menempel ke tepi kanan supaya tangan menyentuh garis kartu.
-              builder: (context, box) => Padding(
-                padding: EdgeInsets.only(
-                  left: box.maxWidth * 0.12,
-                  top: box.maxHeight * 0.14,
-                  bottom: box.maxHeight * 0.08,
-                ),
-                child: Align(
-                  alignment: Alignment.topRight,
-                  child: Image.asset(
-                    'assets/images/${AppIcons.goalDefault}.png',
-                    fit: BoxFit.contain,
-                    alignment: Alignment.topRight,
+          : centerArt
+              ? Center(
+                  child: FractionallySizedBox(
+                    heightFactor: 0.6,
+                    child: Image.asset(
+                      'assets/images/${AppIcons.goalDefault}.png',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                )
+              : LayoutBuilder(
+                  // Ilustrasi menempel ke tepi kanan supaya tangan menyentuh garis kartu.
+                  builder: (context, box) => Padding(
+                    padding: EdgeInsets.only(
+                      left: box.maxWidth * 0.12,
+                      top: box.maxHeight * 0.14,
+                      bottom: box.maxHeight * 0.08,
+                    ),
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: Image.asset(
+                        'assets/images/${AppIcons.goalDefault}.png',
+                        fit: BoxFit.contain,
+                        alignment: Alignment.topRight,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
     );
   }
 }
@@ -98,12 +112,13 @@ class ProgressLine extends StatelessWidget {
   final double value;
   final double height;
 
-  /// Garis tepi hitam (Detail). Tanpa garis di kartu Beranda.
+  /// Garis tepi hitam, supaya bar 0% tetap terlihat.
   final bool bordered;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       height: height,
       decoration: BoxDecoration(
         color: bordered ? AppColors.background : AppColors.track,

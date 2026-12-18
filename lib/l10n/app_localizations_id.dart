@@ -9,7 +9,7 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'Nabung AH';
+  String get appTitle => 'Nabung Ah';
 
   @override
   String get tabOngoing => 'Berjalan';

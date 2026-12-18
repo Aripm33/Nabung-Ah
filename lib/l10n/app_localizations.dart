@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Nama aplikasi di judul Beranda
   ///
   /// In id, this message translates to:
-  /// **'Nabung AH'**
+  /// **'Nabung Ah'**
   String get appTitle;
 
   /// No description provided for @tabOngoing.

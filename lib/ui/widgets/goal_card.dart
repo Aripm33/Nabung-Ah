@@ -94,7 +94,6 @@ class GoalCard extends StatelessWidget {
                             ProgressLine(
                               value: summary.progress,
                               height: 9 * scale,
-                              bordered: false,
                             ),
                             SizedBox(height: 8 * scale),
                             SizedBox(
