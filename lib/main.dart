@@ -20,7 +20,7 @@ import 'services/reminder_service.dart';
 
 /// Tahap UI: true = data contoh di memori (Nikah, Laptop, Sepatu).
 /// Setelah modul SQLite (Anggota 1) selesai, ubah menjadi false.
-const bool useDemoData = true;
+const bool useDemoData = false;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
