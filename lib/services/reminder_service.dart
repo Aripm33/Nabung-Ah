@@ -41,7 +41,7 @@ class ReminderService {
     tz.setLocalLocation(_guessLocalLocation());
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('ic_stat_nabung'),
       ),
     );
     _ready = true;
@@ -93,6 +93,7 @@ class ReminderService {
         channelDescription: 'Pengingat jadwal Nabung Berkala',
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
+        color: Color(0xFFFFB300),
       ),
     );
 
